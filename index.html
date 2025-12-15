@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Sistema de Coordinación Académica v15.0</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div id="login-screen">
+        <div id="login-card">
+            <h2>COORDINACIÓN ACADÉMICA</h2>
+            <form id="login-form">
+                <div class="login-input">
+                    <label for="login-username">Usuario:</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="login-input">
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="login-button">Entrar</button>
+                <p id="login-error-message" class="login-error" style="display: none;">Credenciales incorrectas.</p>
+            </form>
+        </div>
+    </div>
+
+    <button id="nav-toggle-btn">☰</button>
+
+    <div id="app-layout" style="display: none;">
+        <nav id="nav-vertical"><h2>Años</h2></nav>
+        <div id="main-content-area">
+            <header id="nav-horizontal">
+                <div id="nav-sections-container"></div>
+                <button id="btn-logout">Salir</button>
+            </header>
+            <main id="content-view">
+                <h1 id="titulo-principal-seccion"></h1>
+                
+                <div class="content-tabs">
+                    <button class="tab-button active" data-pane="pane-estudiantes">Gestión de Estudiantes</button>
+                    <button class="tab-button" data-pane="pane-carga-datos">Carga de Notas y Conducta</button>
+                    <button class="tab-button" data-pane="pane-calculo-notas">Cálculo de Finales</button>
+                    <button class="tab-button" data-pane="pane-boletin">Boletín</button>
+                </div>
+
+                <div id="pane-estudiantes" class="content-pane active">
+                    <div class="tarjeta">
+                        <h2>Añadir Nuevo Estudiante</h2>
+                        <form id="form-agregar-estudiante">
+                            <div class="form-grid">
+                                <div class="form-grupo"><label for="input-nombre-estudiante">Nombre Completo</label><input type="text" id="input-nombre-estudiante" placeholder="Nombre completo" required></div>
+                                <div class="form-grupo"><label for="input-cedula-estudiante">Cédula</label><input type="text" id="input-cedula-estudiante" placeholder="V-12345678"></div>
+                                <div class="form-grupo"><label for="select-genero-estudiante">Género</label><select id="select-genero-estudiante"><option value="Femenino">Femenino</option><option value="Masculino">Masculino</option></select></div>
+                                <div class="form-grupo"><label for="input-nacimiento-estudiante">Fecha de Nacimiento</label><input type="date" id="input-nacimiento-estudiante" required></div>
+                            </div>
+                            <button type="submit" class="btn-primario" style="margin-top: 15px;">Agregar Estudiante</button>
+                        </form>
+                    </div>
+                    <div class="tarjeta">
+                        <h2>Lista de Estudiantes</h2>
+                        <div class="table-container">
+                            <table class="responsive-table" id="tabla-lista-estudiantes">
+                                <thead><tr><th>Nombre</th><th>Cédula</th><th>Género</th><th>Fecha de Nac.</th><th>Edad</th><th>Acción</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pane-carga-datos" class="content-pane">
+                    <div class="tarjeta">
+                        <div class="carga-header">
+                            <h2>Carga de Datos Académicos</h2>
+                            <div class="form-grupo" style="margin-bottom: 0;">
+                                <label for="carga-materia-select">Seleccione la Materia:</label>
+                                <select id="carga-materia-select"></select>
+                            </div>
+                        </div>
+                        <div class="carga-sub-tabs">
+                            <button class="carga-sub-tab active" data-pane="carga-pane-notas">Notas Parciales</button>
+                            <button class="carga-sub-tab" data-pane="carga-pane-comportamiento">Comportamiento</button>
+                        </div>
+
+                        <div id="carga-pane-notas" class="carga-pane active">
+                            <h3 id="carga-notas-titulo">Notas Parciales</h3>
+                            <div class="table-container">
+                                <table class="responsive-table profesor-notas-table">
+                                    <thead><tr><th>Estudiante</th><th>Nota 1</th><th>Nota 2</th><th>Nota 3</th></tr></thead>
+                                    <tbody id="carga-notas-tbody"></tbody>
+                                </table>
+                            </div>
+                            <button id="btn-guardar-notas-parciales" class="btn-primario" style="margin-top: 20px;">Guardar Notas Parciales</button>
+                        </div>
+
+                        <div id="carga-pane-comportamiento" class="carga-pane" style="display: none;">
+                            <h3>Comportamiento General</h3>
+                            <p style="margin-bottom: 15px;">El comportamiento "Bueno" aplica +1 punto a la nota más baja en el cálculo final.</p>
+                            <div class="table-container">
+                                <table class="responsive-table profesor-comportamiento-table">
+                                    <thead id="carga-comportamiento-thead"></thead>
+                                    <tbody id="carga-comportamiento-tbody"></tbody>
+                                </table>
+                            </div>
+                            <button id="btn-guardar-comportamiento" class="btn-primario" style="margin-top: 20px;">Guardar Comportamiento</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pane-calculo-notas" class="content-pane">
+                    <div class="tarjeta">
+                        <h2>Cierre de Notas Definitivas</h2>
+                        <form id="formCalculoNotas">
+                            <div class="form-grupo"><label for="select-estudiante-calculo">Estudiante</label><select id="select-estudiante-calculo" required></select></div>
+                            <div class="form-grupo"><label for="select-materia-calculo">Materia</label><select id="select-materia-calculo" required></select></div>
+                            <div class="form-grupo"><label>Notas Parciales (Cargadas)</label><div id="calculo-grade-inputs"></div></div>
+                            <div class="form-grupo"><label>Acciones</label>
+                                <div id="calculo-buttons">
+                                    <button type="button" id="btnCargarNotas" class="btn-naranja">Cargar Parciales</button>
+                                    <button type="submit" id="btnGuardarCalculo" class="btn-verde">Generar Definitiva</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="pane-boletin" class="content-pane">
+                    <div class="tarjeta"><h2 id="titulo-boletin">Boletín de Calificaciones</h2><div id="contenedor-boletines"></div></div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

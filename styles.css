@@ -1,0 +1,186 @@
+:root {
+    --color-primario: #004a99; --color-secundario: #007bff; --color-fondo: #f0f4f8;
+    --color-tarjeta: #ffffff; --color-sombra: rgba(0, 0, 0, 0.07); --color-texto: #333;
+    --color-borde: #dfe3e8; --color-activo: #ffc107; --color-bueno: #28a745;
+    --color-regular: #fd7e14; --color-malo: #dc3545; --color-nota-final: #007bff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-fondo); color: var(--color-texto); display: flex;
+    min-height: 100vh; overflow-x: hidden;
+}
+#app-layout { display: flex; width: 100%; min-height: 100vh; }
+
+/* --- Estilos del LOGIN --- */
+#login-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--color-fondo); z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+}
+#login-card {
+    background-color: var(--color-tarjeta); border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); padding: 40px;
+    max-width: 400px; width: 90%; text-align: center;
+    border-top: 5px solid var(--color-primario);
+}
+#login-card h2 { color: var(--color-primario); margin-bottom: 30px; }
+.login-input { margin-bottom: 20px; }
+.login-input label { text-align: left; display: block; margin-bottom: 5px; font-weight: 600; }
+.login-input input {
+    padding: 12px; font-size: 16px; border-radius: 6px; width: 100%;
+    border: 1px solid var(--color-borde);
+}
+.login-button {
+    width: 100%; padding: 12px; font-size: 18px; font-weight: 700;
+    background-color: var(--color-secundario); color: white; border: none;
+    border-radius: 6px; cursor: pointer; transition: background-color 0.2s;
+    margin-top: 15px;
+}
+.login-button:hover { background-color: #0069d9; }
+.login-error { color: var(--color-malo); margin-top: 10px; font-weight: 600; }
+
+/* --- Toast Notifications --- */
+#toast-container {
+    position: fixed; top: 20px; right: 20px; z-index: 2000;
+    display: flex; flex-direction: column; gap: 10px; max-width: 300px;
+}
+.toast {
+    background-color: var(--color-bueno); color: white; padding: 15px;
+    border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    opacity: 0; transition: opacity 0.3s, transform 0.3s;
+    transform: translateX(100%); font-weight: 600;
+}
+.toast.show { opacity: 1; transform: translateX(0); }
+.toast-error { background-color: var(--color-malo); }
+.toast-warning { background-color: var(--color-regular); }
+.toast-info { background-color: var(--color-primario); }
+
+/* --- Navegación Vertical --- */
+#nav-vertical {
+    width: 250px; background-color: var(--color-primario); color: white; padding: 20px 0;
+    display: flex; flex-direction: column; align-items: center; flex-shrink: 0; overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+}
+#nav-vertical h2 { font-size: 22px; margin-bottom: 25px; border-bottom: 2px solid var(--color-secundario); padding-bottom: 5px; width: 80%; text-align: center; }
+.btn-nav-vertical {
+    width: 90%; padding: 15px 20px; margin: 5px 0; background-color: transparent;
+    color: white; border: none; border-radius: 8px; text-align: left;
+    font-size: 16px; font-weight: 500; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s;
+}
+.btn-nav-vertical:hover { background-color: rgba(0, 123, 255, 0.5); }
+.btn-nav-vertical.active { background-color: var(--color-secundario); font-weight: 700; }
+
+#main-content-area { flex-grow: 1; display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
+
+/* --- Navegación Horizontal / Header --- */
+#nav-horizontal {
+    height: 70px; background-color: var(--color-tarjeta); border-bottom: 2px solid var(--color-borde);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 15px; flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+#nav-sections-container {
+    display: flex; overflow-x: auto; gap: 10px; align-items: center; flex-grow: 1; margin-right: 15px;
+}
+.btn-nav-horizontal {
+    padding: 8px 15px; background-color: #f0f2f5;
+    color: var(--color-texto); border: 2px solid var(--color-borde); border-radius: 20px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.btn-nav-horizontal.active { background-color: var(--color-secundario); color: white; border-color: var(--color-secundario); }
+
+#btn-logout {
+    background-color: var(--color-malo); color: white; padding: 8px 15px; border-radius: 6px;
+    font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer; border: none;
+}
+#btn-logout:hover { background-color: #c82333; }
+
+/* --- Botón Toggle (Móvil) --- */
+#nav-toggle-btn {
+    position: absolute; top: 15px; left: 15px; z-index: 900;
+    background-color: var(--color-primario); color: white; padding: 10px 15px;
+    border: none; border-radius: 8px; font-size: 20px; cursor: pointer;
+    display: none;
+}
+
+#content-view { padding: 15px; flex-grow: 1; overflow-y: auto; }
+
+/* --- Contenedores Generales --- */
+.tarjeta {
+    background-color: var(--color-tarjeta); border-radius: 10px; box-shadow: 0 4px 12px var(--color-sombra);
+    padding: 20px; margin-bottom: 20px;
+}
+.tarjeta h2 { font-size: 1.5rem; margin-top: 0; color: var(--color-primario); border-bottom: 2px solid var(--color-fondo); padding-bottom: 10px; margin-bottom: 20px; }
+.content-tabs { display: flex; flex-wrap: wrap; margin-bottom: 15px; border-bottom: 2px solid var(--color-borde); overflow-x: auto; }
+.tab-button {
+    padding: 10px 15px; border: none; background-color: transparent; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: #666; margin-bottom: -2px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+.tab-button:hover { color: var(--color-primario); }
+.tab-button.active { color: var(--color-primario); font-weight: 700; border-bottom-color: var(--color-primario); }
+
+/* --- Formularios y Botones --- */
+input[type="text"], input[type="date"], input[type="number"], select, button, textarea { 
+    padding: 12px; font-size: 16px; border-radius: 6px; width: 100%;
+    border: 1px solid var(--color-borde);
+}
+.form-grupo { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+/* --- Tablas --- */
+.table-container { overflow-x: auto; }
+.responsive-table { width: 100%; min-width: 600px; border-collapse: collapse; }
+.responsive-table th, .responsive-table td { border: 1px solid var(--color-borde); padding: 10px; text-align: left; font-size: 14px; }
+.responsive-table th { background-color: #f4f4f4; }
+
+/* Estilos menores */
+.content-pane { display: none; }
+.content-pane.active { display: block; }
+button { cursor: pointer; border: none; font-weight: 600; transition: background-color 0.2s; width: auto; }
+button:disabled { background-color: #aaa; cursor: not-allowed; }
+.btn-primario { background-color: var(--color-secundario); color: white; }
+.btn-primario:hover { background-color: #0069d9; }
+.btn-verde { background-color: var(--color-bueno); color: white; }
+.btn-verde:hover { background-color: #218838; }
+.btn-rojo { background-color: var(--color-malo); color: white; font-size: 14px; padding: 5px 8px; }
+.btn-rojo:hover { background-color: #c82333; }
+.btn-naranja { background-color: var(--color-regular); color: white; }
+.btn-naranja:hover { background-color: #e65c00; }
+
+/* Estilos del boletín */
+.boletin-header { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; background-color: #e9ecef; padding: 18px 20px; gap: 10px; }
+@media (min-width: 768px) { .boletin-header { flex-direction: row; align-items: center; } }
+.boletin-promedio-general { font-size: 1.1rem; font-weight: 700; color: var(--color-nota-final); }
+.boletin-tabla td, .boletin-tabla th { padding: 10px; border: 1px solid var(--color-borde); }
+.boletin-nota-num { font-weight: 700; color: var(--color-nota-final); }
+.boletin-nota-lit { font-weight: 700; color: var(--color-regular); }
+
+/* Estilos de Gestion de Carga (Antes Profesor) */
+.carga-header { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; border-bottom: 2px solid var(--color-borde); padding-bottom: 20px;}
+.carga-sub-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.carga-sub-tab { padding: 10px 15px; background-color: #f0f2f5; border: 1px solid var(--color-borde); border-radius: 6px; cursor: pointer; }
+.carga-sub-tab.active { background-color: var(--color-primario); color: white; border-color: var(--color-primario); }
+.comportamiento-radio-group { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+.comportamiento-radio-group label { display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 14px; }
+
+/* --- MEDIA QUERIES --- */
+@media (min-width: 768px) {
+    #nav-vertical { width: 200px; }
+    #content-view { padding: 30px; }
+    .form-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .carga-header { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (min-width: 1000px) {
+    #nav-vertical { width: 250px; }
+    #formCalculoNotas { display: grid; grid-template-columns: 2fr 2fr 3fr 2fr; gap: 20px; align-items: flex-end; }
+    #calculo-grade-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+}
+@media (max-width: 767px) {
+    #nav-vertical { position: fixed; left: 0; top: 0; height: 100%; z-index: 950; transform: translateX(-100%); }
+    #nav-vertical.active { transform: translateX(0); }
+    #nav-toggle-btn { display: block; }
+    #main-content-area { padding-top: 50px; }
+    #nav-horizontal { margin-top: -50px; height: 50px; padding: 0 5px; }
+    .btn-nav-horizontal { font-size: 12px; padding: 6px 10px; }
+}
